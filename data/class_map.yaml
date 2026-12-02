@@ -1,0 +1,33 @@
+# Class mapping for the PPE project.
+#
+# The detector is trained on exactly these 5 classes, in this order
+# (the position in the list is the class ID used in every YOLO label file):
+target_classes:
+  - person      # 0
+  - helmet      # 1
+  - no_helmet   # 2
+  - vest        # 3
+  - no_vest     # 4
+
+# Source dataset: Ultralytics Construction-PPE (12 classes).
+# Mapping is by class NAME (lower-case), never by ID, because the ID order
+# differs between published versions of this dataset.
+source_to_target:
+  person: person
+  helmet: helmet
+  no_helmet: no_helmet
+  vest: vest
+  no_vest: no_vest
+
+# Source classes we deliberately drop (their boxes are removed from the labels).
+# Any source class that is in NEITHER list makes the script stop, so a new or
+# renamed class can never be silently ignored.
+dropped:
+  - gloves
+  - boots
+  - goggles
+  - no_goggle
+  - no_gloves
+  - no_boots
+  - forklift
+  - none

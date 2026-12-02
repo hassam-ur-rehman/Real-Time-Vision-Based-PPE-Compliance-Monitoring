@@ -1,0 +1,19 @@
+# Versions this project was built and tested with (CPU, Python 3.13). Before you submit, run `pip freeze`
+# in YOUR environment and replace this file with it, so the pinned versions are the ones you really ran.
+ultralytics==8.4.224        # YOLO, RT-DETR, ByteTrack, export. Installs torch and torchvision with it
+torch==2.15.0
+torchvision==0.29.2
+lap==0.5.14                 # needed by the ByteTrack tracker
+numpy==2.5.3
+scipy==1.18.1
+opencv-python==5.0.0.93     # on a server without a screen use opencv-python-headless instead
+PyYAML==6.0.3
+matplotlib==3.11.2
+pillow==13.0.0.post1
+psutil==7.2.2
+nvidia-ml-py==13.615.71     # GPU use in the benchmark (only works with an NVIDIA GPU, skipped otherwise)
+motmetrics==1.4.0           # MOTA, IDF1, ID switches
+streamlit==1.68.0           # dashboard
+onnx==1.23.2                # model export
+onnxruntime==1.29.0         # running the exported model
+pytest==9.1.1

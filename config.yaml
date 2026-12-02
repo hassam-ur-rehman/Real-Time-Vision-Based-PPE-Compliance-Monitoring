@@ -1,0 +1,50 @@
+# Every threshold of the system lives here. Nothing is hard-coded in the code.
+seed: 42
+
+model:
+  weights: weights/best.pt      # copy the chosen detector here (not committed to git)
+  imgsz: 640
+  conf: 0.25                    # deployment confidence. YOUR decision: see the sweep in README
+  iou: 0.5
+  device: auto                  # auto, cpu, 0
+
+zone:
+  name: danger_zone
+  # polygon in NORMALISED coordinates (0-1), so it works at any resolution.
+  # Default = whole frame. Draw the real one with:  python run.py --pick-zone --source samples/site.mp4
+  polygon: [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
+
+timing:                         # all values in SECONDS, never frames
+  dwell_seconds: 3.0            # a violation must last this long inside the zone
+  grace_seconds: 1.0            # a shorter gap (flicker, missed detections) does not reset the timer
+  smoothing_window_seconds: 0.5 # majority vote window
+  track_ttl_seconds: 5.0        # keep the state of a lost track this long
+  realert_after_seconds: null   # null = one alert per episode
+  inherit_enabled: true         # a new track id inherits the state of one that just vanished (ID switch)
+  inherit_seconds: 1.0
+  inherit_min_iou: 0.3
+
+tracker:                        # ByteTrack (Ultralytics implementation)
+  high_thresh: 0.5
+  low_thresh: 0.1
+  new_track_thresh: 0.5
+  buffer_seconds: 1.0           # how long a lost track is kept (converted to frames with the video fps)
+  match_thresh: 0.8
+
+association:
+  head_region: [0.0, 0.3]       # fraction of the person box height (top, bottom)
+  torso_region: [0.2, 0.7]
+  min_overlap: 0.5              # share of the PPE box that must lie inside the region
+  unknown_policy: ignore        # ignore or violation. Trades missed violations against false alarms: YOUR decision
+
+privacy:
+  retention_days: 7             # alerts and snapshots older than this are removed by: python run.py --purge --apply
+  blur:
+    enlarge: 1.15               # a no_helmet box is enlarged a little
+    below_helmet_scale: 1.2     # area below the helmet = 1.2 x helmet height
+    top_fraction: 0.2           # fallback: top 20% of the person box
+    blocks: 6                   # pixelation: the region is reduced to about this many blocks wide
+
+alerts:
+  dir: alerts                   # blurred snapshots and alerts.jsonl go here
+  jsonl: alerts/alerts.jsonl
