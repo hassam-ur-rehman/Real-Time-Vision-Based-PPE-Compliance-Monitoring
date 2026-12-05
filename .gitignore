@@ -18,3 +18,4 @@ results/error_analysis/
 *.avi
 __pycache__/
 .pytest_cache/
+.venv/
